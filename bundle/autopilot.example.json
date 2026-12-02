@@ -1,0 +1,17 @@
+{
+  "niche": "REPLACE: your niche, e.g. home appliances explained",
+  "audience": "REPLACE: who watches, e.g. renters 25-40 who are not handy",
+  "language": "en",
+  "format": "film",
+  "style": "exploded-teardown",
+  "voice": "af_bella",
+  "length_s": [90, 240],
+  "cadence": "weekly",
+  "publish_slots": ["Tue 15:00 America/New_York"],
+  "autopublish": false,
+  "containsSyntheticMedia": false,
+  "categoryId": "27",
+  "madeForKids": false,
+  "playlistId": null,
+  "review_before_upload": false
+}

@@ -1,0 +1,14 @@
+{
+  "video": "../film/out/final.mp4",
+  "thumbnail": "thumb.jpg",
+  "captions": [{"file": "../film/out/film.srt", "language": "en", "name": "English"}],
+  "title": "Why your fridge hums at night",
+  "description": "One line that says what the viewer gets.\n\n0:00 The hum\n0:18 What the compressor does\n1:05 When to worry",
+  "tags": ["fridge noise", "refrigerator compressor"],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "privacyStatus": "private",
+  "publishAt": "2026-12-08T20:00:00Z",
+  "madeForKids": false,
+  "containsSyntheticMedia": false
+}
