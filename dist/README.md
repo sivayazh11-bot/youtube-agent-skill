@@ -1,7 +1,7 @@
 # YouTube Autopilot skillset
 
 Idea to uploaded YouTube video, one command: `/yt-autopilot`. About 50 skills across seven repositories
-were reviewed and the best one per stage was kept (16 in all). The rest are listed at the bottom with the reason.
+were reviewed and the best one per stage was kept (17 in all). The rest are listed at the bottom with the reason.
 
 ## Install
 
@@ -37,6 +37,7 @@ voice models on first use (`setup.sh deps voice`).
 | Chapters | **yt-chapters** | Built from the transcript, validated against YouTube's chapter rules |
 | Quality gate | **yt-autopilot/gate.py** (new) | Measures the file (codec, 720p+, loudness -14 LUFS, true peak), thumbnail, captions, metadata, chapters; refuses upload if any recorded check failed |
 | Upload | **yt-upload** (new) | YouTube Data API v3 with your own OAuth: resumable upload, thumbnail, captions, playlist, scheduled publish. Stdlib only |
+| Token saving | **token-saver** (new) | Installs graphify so Claude queries a code graph instead of reading whole files; measured 50-97% fewer tokens per question |
 | After publish | **yt-retention**, **yt-shorts**, **yt-comment**, **yt-audit** | Where viewers left, Shorts cut from the video, comment replies, one channel fix |
 
 `yt-edit` is included only because `yt-chapters` imports its transcript parser.
@@ -56,7 +57,6 @@ voice models on first use (`setup.sh deps voice`).
 |---|---|
 | yt-viral | Superseded by virality (same scoring, better collection) |
 | build, replica-* | Building apps and websites, not videos |
-| graphify | Maps codebases into a knowledge graph; nothing in a video pipeline needs it |
 | founder-*, whale sales skills | Business and sales testing; not part of making or shipping a video |
 
 ## Licences

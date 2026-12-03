@@ -12,7 +12,7 @@ mkdir -p "$STAGE/skills" "$STAGE/templates" "$STAGE/LICENSES" "$OUT"
 
 YT=$SRC/youtube-agent-skill/skills
 # best in each sector (README.md explains each pick)
-for s in yt-autopilot yt-upload yt-script yt-package yt-seo yt-chapters yt-edit yt-plan yt-retention yt-shorts yt-comment yt-audit; do
+for s in yt-autopilot yt-upload token-saver yt-script yt-package yt-seo yt-chapters yt-edit yt-plan yt-retention yt-shorts yt-comment yt-audit; do
   cp -R "$YT/$s" "$STAGE/skills/"
 done
 cp -R "$SRC/master-skills/skills/virality" "$SRC/master-skills/skills/edit" "$STAGE/skills/"
@@ -33,4 +33,10 @@ find "$STAGE" \( -name __pycache__ -o -name '*.pyc' -o -name .DS_Store \) -prune
 chmod +x "$STAGE/install.sh" "$STAGE"/skills/*/*.py "$STAGE"/skills/*/tools/*.py 2>/dev/null || true
 rm -f "$OUT/$NAME.zip"
 (cd "$(dirname "$STAGE")" && zip -qr -X "$OUT/$NAME.zip" "$NAME")
+# standalone token-saver zip
+TS=$(dirname "$STAGE")/token-saver-skill; mkdir -p "$TS"
+cp -R "$YT/token-saver" "$TS/token-saver"; cp "$HERE/token-saver-README.md" "$TS/README.md"
+cp "$SRC/youtube-agent-skill/LICENSE" "$TS/LICENSE"
+rm -f "$OUT/token-saver-skill.zip"; (cd "$(dirname "$TS")" && zip -qr -X "$OUT/token-saver-skill.zip" token-saver-skill)
+echo "✓ $OUT/token-saver-skill.zip ($(du -h "$OUT/token-saver-skill.zip" | cut -f1))"
 echo "✓ $OUT/$NAME.zip ($(du -h "$OUT/$NAME.zip" | cut -f1), $(ls "$STAGE/skills" | wc -l | tr -d ' ') skills)"

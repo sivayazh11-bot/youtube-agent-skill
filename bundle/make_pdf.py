@@ -114,7 +114,7 @@ def build():
     st += [Spacer(1, 6), P("YouTube Autopilot skillset", "h1"),
            P("From an idea to a video uploaded on your channel, with one command: <b>/yt-autopilot</b>. "
              "About 50 skills across seven repositories were reviewed; the best one for each stage was kept. "
-             "16 skills, two of them new.", "sub"),
+             "17 skills, three of them new.", "sub"),
            Flow(W), Spacer(1, 8),
            P("The run never stops between stages. It stops when a check fails three times or a setting is "
              "missing. Nothing uploads until the gate passes, and uploads are private or scheduled unless you "
@@ -136,8 +136,9 @@ def build():
             ["Chapters", "<b>yt-chapters</b>", "From the transcript, validated against YouTube's rules (0:00 first, 3+, each 10 s+)."],
             ["Quality gate", "<b>gate.py</b> (new)", "Measures the file itself and refuses upload on any failed check (below)."],
             ["Upload", "<b>yt-upload</b> (new)", "YouTube Data API v3 with your own OAuth: resumable upload, thumbnail, captions, playlist, scheduled publish."],
+            ["Token saving", "<b>token-saver</b> (new)", "Sets up graphify: Claude queries a code graph instead of reading whole files. Measured 50-97% fewer tokens per question."],
             ["After publish", "<b>yt-retention, yt-shorts, yt-comment, yt-audit</b>", "Where viewers left and why, Shorts cut from the video, comment replies, one channel fix."]]
-    st += [table(rows, [27 * mm, 45 * mm, W - 72 * mm], highlight=(1, 13, 14))]
+    st += [table(rows, [27 * mm, 45 * mm, W - 72 * mm], highlight=(1, 13, 14, 15))]
     st += [P("Rows tinted red are new in this pack. yt-edit ships too, only because yt-chapters uses its transcript parser.", "cell")]
 
     st += [P("The quality gate", "h2"),
@@ -222,7 +223,6 @@ autopilot/2026-12-08-why-fridges-hum/
     rows = [["Skill", "Reason"],
             ["yt-viral", "Superseded by virality (same scoring, better collection)"],
             ["build, replica-* (11)", "Building apps and websites, not videos"],
-            ["graphify", "Maps codebases into a knowledge graph; nothing in a video pipeline needs it"],
             ["founder-* (11), whale sales skills (11)", "Business and sales testing; not part of making or shipping a video"]]
     st += [table(rows, [55 * mm, W - 55 * mm])]
     st += [Spacer(1, 6), P("Licences: youtube-agent-skill, master-skills, humanizer and the new skills are MIT. Lemo-Opuscar code "
